@@ -4,6 +4,7 @@ import { fruitProducts, products } from '../data/catalog.ts'
 import { guides } from '../data/guides.ts'
 import { getRoute, getPageTitle } from './routing.ts'
 import { staticRoutes } from './static-routes.ts'
+import { faqs, getPageSchema } from './structured-data.ts'
 
 test('resolves the canonical basket category instead of the homepage', () => {
   assert.equal(getRoute('/gio-trai-cay')?.path, '/gio-trai-cay')
@@ -149,4 +150,22 @@ test('includes all nine new basket designs in the catalogue', () => {
     products.filter(product => expectedCodes.includes(product.code)).length,
     expectedCodes.length
   )
+})
+
+test('local purchase pages have unique titles and descriptions', () => {
+  const paths = ['/gio-trai-cay', '/trai-cay', '/gio-trai-cay/sinh-nhat', '/gio-trai-cay/khai-truong', '/gio-trai-cay/tham-hoi', '/gio-trai-cay/399k', '/gio-trai-cay/499k', '/gio-trai-cay/599k']
+  const routes = paths.map(path => getRoute(path)!)
+  assert.equal(new Set(routes.map(route => route.title)).size, paths.length)
+  assert.equal(new Set(routes.map(route => route.description)).size, paths.length)
+  for (const route of routes) assert.match(route.title, /Thủ Dầu Một/)
+})
+
+test('shared structured data uses verified catalogue prices and stable entity IDs', () => {
+  const home = JSON.parse(getPageSchema('/'))['@graph']
+  assert.equal(home.find((node: any) => node['@type'] === 'FAQPage').mainEntity.length, faqs.length)
+  assert.ok(home.some((node: any) => node['@type'] === 'WebSite'))
+  const product = JSON.parse(getPageSchema('/san-pham/ely-06'))['@graph'].find((node: any) => node['@type'] === 'Product')
+  assert.equal(product.offers.price, 800000)
+  assert.equal(product.offers.priceCurrency, 'VND')
+  assert.equal(product.offers.availability, undefined)
 })
