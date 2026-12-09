@@ -11,19 +11,28 @@ export interface RouteDefinition {
 }
 
 export const ROUTES: RouteDefinition[] = [
-  { path: '/', title: 'Ely Fruit | Giỏ quà cao cấp tại Thủ Dầu Một', description: 'Ely Fruit cung cấp giỏ quà, giỏ trái cây nhập khẩu, mâm lễ và tráp cưới hỏi tại Thủ Dầu Một.' },
-  { path: '/gio-trai-cay', title: 'Giỏ trái cây cao cấp Thủ Dầu Một | Ely Fruit', description: 'Danh mục giỏ trái cây Ely Fruit với giá, mã hàng và thành phần rõ ràng, có thể lọc theo ngân sách và dịp tặng.' },
-  { path: '/trai-cay', title: 'Trái cây nhập khẩu tươi mỗi ngày | Ely Fruit', description: 'Trái cây nhập khẩu tuyển chọn tại Ely Fruit, Thủ Dầu Một. Cập nhật theo mùa và tư vấn theo nhu cầu.' },
+  { path: '/', title: 'Ely Fruit – Shop trái cây & quà tặng Thủ Dầu Một', description: 'Ghé Ely Fruit tại Thủ Dầu Một (Bình Dương cũ) để chọn trái cây nhập khẩu, giỏ quà, mâm lễ và tráp cưới. Tư vấn qua Zalo hoặc gọi 0981.370.970.' },
+  { path: '/gio-trai-cay', title: 'Giỏ trái cây Thủ Dầu Một, Bình Dương | Ely Fruit', description: 'Xem mẫu giỏ trái cây tại Thủ Dầu Một (Bình Dương cũ), giá từ 399K, có mã hàng và thành phần. Chọn theo dịp tặng, liên hệ để đặt giao tận nơi.' },
+  { path: '/trai-cay', title: 'Trái cây nhập khẩu Thủ Dầu Một | Ely Fruit', description: 'Mua trái cây nhập khẩu tại Ely Fruit, Thủ Dầu Một: xem nguồn gốc, giá và các loại trái cây theo mùa. Liên hệ để xác nhận hàng và đặt mua.' },
   { path: '/catalogue', title: 'Catalogue giỏ quà, mâm lễ | Ely Fruit', description: 'Catalogue giỏ quà, quà doanh nghiệp, mâm lễ, tráp cưới hỏi và trái cây nhập khẩu.' },
   { path: '/about', title: 'Về Ely Fruit | Trái cây và quà tặng Thủ Dầu Một', description: 'Tìm hiểu Ely Fruit, cửa hàng trái cây và quà tặng cao cấp tại Thủ Dầu Một.' },
   { path: '/contact', title: 'Liên hệ Ely Fruit | Địa chỉ, điện thoại, Google Maps', description: 'Ghé cửa hàng, gọi điện hoặc nhắn tin để được tư vấn giỏ quà phù hợp.' },
   { path: '/guide', title: 'Tin tức & Cẩm nang chọn quà | Ely Fruit', description: 'Gợi ý thực tế giúp bạn chọn trái cây và giỏ quà đúng ngân sách, đúng dịp tặng.' },
 ]
 
+const LOCAL_GIFT_METADATA: Record<string, string> = {
+  '/gio-trai-cay/sinh-nhat': 'Chọn giỏ trái cây sinh nhật tại Thủ Dầu Một theo ngân sách, sở thích người nhận và mẫu thực tế. Liên hệ Ely Fruit để tư vấn thiệp và giao hàng.',
+  '/gio-trai-cay/khai-truong': 'Tham khảo giỏ trái cây chúc mừng khai trương tại Thủ Dầu Một. Gửi ngân sách và lời chúc để Ely Fruit tư vấn mẫu phù hợp.',
+  '/gio-trai-cay/tham-hoi': 'Chọn giỏ trái cây thăm bệnh, thăm hỏi tại Thủ Dầu Một theo sở thích và nhu cầu người nhận. Xem giá, thành phần và liên hệ đặt quà.',
+  '/gio-trai-cay/399k': 'Xem mẫu giỏ trái cây 399.000đ tại Thủ Dầu Một, có giá và thành phần rõ ràng. Liên hệ Ely Fruit để xác nhận mẫu và giao hàng.',
+  '/gio-trai-cay/499k': 'Chọn giỏ trái cây 499.000đ tại Thủ Dầu Một cho sinh nhật, thăm hỏi và biếu tặng. Xem mẫu, thành phần và đặt qua Zalo.',
+  '/gio-trai-cay/599k': 'Khám phá giỏ trái cây 599.000đ tại Thủ Dầu Một cho gia đình, bạn bè và đối tác. Xem mẫu thực tế và liên hệ đặt quà.',
+}
+
 const CATEGORY_ROUTES: RouteDefinition[] = [
   ['/gio-trai-cay/sinh-nhat', 'Giỏ trái cây sinh nhật'],
-  ['/gio-trai-cay/khai-truong', 'Quà khai trương'],
-  ['/gio-trai-cay/tham-hoi', 'Giỏ trái cây thăm hỏi'],
+  ['/gio-trai-cay/khai-truong', 'Giỏ trái cây khai trương'],
+  ['/gio-trai-cay/tham-hoi', 'Giỏ trái cây thăm bệnh, thăm hỏi'],
   ['/gio-trai-cay/399k', 'Giỏ trái cây 399K'],
   ['/gio-trai-cay/499k', 'Giỏ trái cây 499K'],
   ['/gio-trai-cay/599k', 'Giỏ trái cây 599K'],
@@ -35,7 +44,7 @@ const CATEGORY_ROUTES: RouteDefinition[] = [
   ['/faq', 'Câu hỏi thường gặp'],
   ['/chinh-sach-giao-hang', 'Chính sách giao hàng'],
   ['/chinh-sach-doi-tra', 'Chính sách đổi trả'],
-].map(([path, name]) => ({ path, title: `${name} | Ely Fruit`, description: `${name} tại Ely Fruit, Thủ Dầu Một. Liên hệ để được tư vấn trực tiếp.` }))
+].map(([path, name]) => ({ path, title: LOCAL_GIFT_METADATA[path] ? `${name} Thủ Dầu Một | Ely Fruit` : `${name} | Ely Fruit`, description: LOCAL_GIFT_METADATA[path] ?? `${name} tại Ely Fruit, Thủ Dầu Một. Liên hệ để được tư vấn trực tiếp.` }))
 
 export function getRoute(path: string): RouteDefinition | undefined {
   if (path === '/gifts') return ROUTES.find(route => route.path === '/gio-trai-cay')
