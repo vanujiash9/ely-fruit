@@ -548,6 +548,7 @@ function GiftsPage({ initialFilter = '' }: { initialFilter?: string }) {
     if (active.endsWith('đ')) list = list.filter(p => p.price === active)
     else if (['Giỏ trái cây', 'Hộp quà', 'Set quà cao cấp'].includes(active)) list = list.filter(p => p.type === active)
     else if (active) list = list.filter(p => p.occasion === active || p.tag === active)
+    if (active === 'Khai trương' && list.length === 0) list = products.filter(p => p.occasion === 'Biếu đối tác' && p.type === 'Giỏ trái cây')
     if (sort === 'price-ascending') return sortProductsByPrice(list, 'ascending')
     if (sort === 'price-descending') return sortProductsByPrice(list, 'descending')
     return list
@@ -559,9 +560,9 @@ function GiftsPage({ initialFilter = '' }: { initialFilter?: string }) {
   return <>
     <PageHero onHome={() => routeTo('/')} eyebrow="Giỏ quà Ely Fruit" title={hero.title} text={hero.text} image={images.basket} />
     <main className="listing-section container">
-      <div className="listing-toolbar"><div><span className="eyebrow">Danh mục giỏ quà</span><strong>{shown.length} sản phẩm</strong><span>Giá, mã hàng và thành phần rõ ràng · Chọn một mẫu để xem chi tiết</span></div><label>Sắp xếp<select value={sort} onChange={e => setSort(e.target.value as SortOption)}><option value="featured">Nổi bật</option><option value="newest">Mới nhất</option><option value="price-ascending">Giá thấp → cao</option><option value="price-descending">Giá cao → thấp</option></select></label></div>
+      <div className="listing-toolbar"><div><span className="eyebrow">Danh mục giỏ quà</span><strong>{shown.length} sản phẩm</strong><span>{active === 'Khai trương' ? 'Mẫu giỏ biếu đối tác để tham khảo; liên hệ xác nhận phối giỏ khai trương.' : 'Giá, mã hàng và thành phần rõ ràng · Chọn một mẫu để xem chi tiết'}</span></div><label>Sắp xếp<select value={sort} onChange={e => setSort(e.target.value as SortOption)}><option value="featured">Nổi bật</option><option value="newest">Mới nhất</option><option value="price-ascending">Giá thấp → cao</option><option value="price-descending">Giá cao → thấp</option></select></label></div>
       {active && <div className="active-filters"><span>Đang lọc:</span><button onClick={() => setActive('')}>{active}<X size={14} /></button><button className="clear-filter" onClick={() => setActive('')}>Xóa tất cả</button></div>}
-      <div className="listing-layout"><FilterBar active={active} setActive={setActive} /><div>{shown.length ? <div className="product-grid listing-grid">{shown.map(p => <ProductCard key={p.slug} product={p} />)}</div> : <div className="empty-state"><Gift /><h3>Chưa có sản phẩm phù hợp</h3><p>Hãy thử một tiêu chí khác hoặc liên hệ để Ely Fruit thiết kế riêng.</p><Button onClick={() => setActive('')}>Xem tất cả sản phẩm</Button></div>}</div></div>
+      <div className="listing-layout"><FilterBar active={active} setActive={setActive} /><div>{shown.length ? <div className="product-grid listing-grid">{shown.map(p => <ProductCard key={p.slug} product={p} />)}</div> : <div className="empty-state"><Gift /><h3>Chưa có sản phẩm phù hợp</h3><p>Hãy thử một tiêu chí khác hoặc liên hệ để Ely Fruit thiết kế riêng.</p><Button href="/gio-trai-cay">Xem tất cả sản phẩm</Button><Button href={ZALO_URL} variant="secondary">Nhắn Zalo tư vấn mẫu theo yêu cầu</Button></div>}</div></div>
     </main>
     <ContactSection />
   </>
