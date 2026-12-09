@@ -4,6 +4,7 @@ import { PageHero } from './components/PageHero'
 import { fruitProducts, products, sortProductsByPrice, type FruitProduct, type Product } from './data/catalog'
 import { ADDRESS, EMAIL, FACEBOOK_URL, MAP_URL, OPENING_HOURS, PHONE, PHONE_LINK, PRICE_RANGE, SITE_URL, SOCIAL_IMAGE_PATH, TIKTOK_URL, TRUST_METRICS, ZALO_URL } from './data/site'
 import { getPageTitle, getRoute } from './app/routing'
+import { trackPage, trackEvent } from './app/analytics'
 import { faqs, getPageSchema } from './app/structured-data'
 import { guides, guideSources, type Guide, type GuideImage } from './data/guides'
 import {
@@ -442,6 +443,7 @@ function ContactForm({ compact = false }: { compact?: boolean }) {
       request.note ? `Ghi chú: ${request.note}.` : '',
     ].filter(Boolean).join('\n')
 
+    trackEvent('contact_form_submit')
     window.open(`${ZALO_URL}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer')
   }
 
@@ -900,6 +902,7 @@ export default function App({ initialPath }: AppProps) {
     document.head.appendChild(schema)
     return () => schema.remove()
   }, [path])
+  useEffect(() => { trackPage(path) }, [path])
   let page: React.ReactNode
   if (!getRoute(path)) page = <main className="section container"><h1>404 — Không tìm thấy trang</h1><p>Trang bạn tìm không tồn tại hoặc đã được chuyển đi.</p><a className="btn btn-primary" href="/">Về trang chủ</a></main>
   else if (path === '/gifts' || path === '/gio-trai-cay') page = <GiftsPage key={path} />
