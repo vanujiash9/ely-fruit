@@ -1,3 +1,5 @@
+import { TetHome, TetCollection, TetProduct } from './components/TetCollection'
+import { tetProducts } from './data/tet'
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ProductCard } from './components/ProductCard'
 import { PageHero } from './components/PageHero'
@@ -142,7 +144,7 @@ function Header({ currentPath }: { currentPath: string }) {
     ['Giỏ trái cây khai trương', '/gio-trai-cay/khai-truong'],
     ['Giỏ trái cây thăm bệnh', '/gio-trai-cay/tham-hoi'],
     ['Mâm lễ & Tráp cưới', '/catalogue'],
-    ['Giỏ quà Tết', '/gio-qua-tet'],
+    ['Quà Tết 2027', '/gio-qua-tet'],
     ['Theo giá 399.000đ', '/gio-trai-cay/399k'],
     ['Theo giá 499.000đ', '/gio-trai-cay/499k'],
     ['Theo giá 599.000đ', '/gio-trai-cay/599k'],
@@ -482,6 +484,7 @@ function HomePage({ onHeroVisibilityChange }: HomePageProps) {
 
   return <>
     <Hero onVisibilityChange={onHeroVisibilityChange} />
+    <TetHome />
     <TrustMetrics />
     <WelcomeSection />
     <main>
@@ -546,7 +549,7 @@ function GiftsPage({ initialFilter = '' }: { initialFilter?: string }) {
   const [active, setActive] = useState(initialFilter)
   const [sort, setSort] = useState<SortOption>('featured')
   const shown = useMemo(() => {
-    let list = [...products]
+    let list = products.filter(p => !tetProducts.some(t => t.slug === p.slug))
     if (active.endsWith('đ')) list = list.filter(p => p.price === active)
     else if (['Giỏ trái cây', 'Hộp quà', 'Set quà cao cấp'].includes(active)) list = list.filter(p => p.type === active)
     else if (active) list = list.filter(p => p.occasion === active || p.tag === active)
@@ -670,7 +673,7 @@ function CataloguePage() {
   return <>
     <PageHero onHome={() => routeTo('/')} eyebrow="Danh mục sản phẩm" title="Catalogue Ely Fruit" text="Xem nhanh giỏ quà, quà doanh nghiệp, mâm lễ, tráp cưới hỏi và trái cây nhập khẩu." image={images.boxes} />
     <main className="section container">
-      <div className="catalogue-intro"><span>08 bộ sưu tập</span><p>Mỗi catalogue là một tuyển tập gợi ý được cập nhật theo mùa, giúp bạn chọn quà nhanh hơn mà vẫn giữ dấu ấn riêng.</p></div>
+      <TetHome /><div className="catalogue-intro"><span>08 bộ sưu tập</span><p>Mỗi catalogue là một tuyển tập gợi ý được cập nhật theo mùa, giúp bạn chọn quà nhanh hơn mà vẫn giữ dấu ấn riêng.</p></div>
       <div className="catalogue-grid">{catalogues.map(([name, count, image], i) => <article key={name}><div className="catalogue-cover"><img src={image} alt={name} /><span>ELY<br />FRUIT</span><small>ELY FRUIT COLLECTION</small></div><div className="catalogue-info"><span>0{i + 1}</span><div><h2>{name}</h2><p>{count} · Tuyển chọn theo mùa</p><button onClick={() => routeTo('/gio-trai-cay')}>Xem catalogue <ArrowRight /></button></div></div></article>)}</div>
     </main>
     <ContactSection />
@@ -913,7 +916,7 @@ export default function App({ initialPath }: AppProps) {
   else if (path === '/gio-trai-cay/499k') page = <GiftsPage key={path} initialFilter="499.000đ" />
   else if (path === '/gio-trai-cay/599k') page = <GiftsPage key={path} initialFilter="599.000đ" />
   else if (path === '/trai-cay' || path === '/trai-cay-nhap-khau') page = <FruitPage />
-  else if (path.startsWith('/product/') || path.startsWith('/san-pham/')) page = <ProductPage slug={path.split('/').pop() || ''} />
+  else if (path.startsWith('/product/') || path.startsWith('/san-pham/')) page = tetProducts.some(p => p.slug === path.split('/').pop()) ? <TetProduct slug={path.split('/').pop() || ''} /> : <ProductPage slug={path.split('/').pop() || ''} />
   else if (path === '/catalogue') page = <CataloguePage />
   else if (path === '/about' || path === '/gioi-thieu') page = <AboutPage />
   else if (path === '/contact') page = <ContactPage />
@@ -921,7 +924,7 @@ export default function App({ initialPath }: AppProps) {
   else if (path === '/chinh-sach-giao-hang') page = <InfoPage eyebrow="Giao nhận" title="Chính sách giao hàng" intro="Ely Fruit hỗ trợ giao giỏ quà tận nơi tại Thủ Dầu Một và khu vực lân cận." sections={[{ heading: 'Khu vực giao hàng', text: 'Chúng tôi tư vấn phí và thời gian giao theo địa chỉ, khung giờ mong muốn và kích thước món quà.' }, { heading: 'Xác nhận trước khi giao', text: 'Mẫu quà, thiệp và thời gian giao được xác nhận trước khi hoàn thiện để bạn yên tâm gửi tặng.' }, { heading: 'Đặt hàng gấp', text: `Vui lòng gọi ${PHONE} để kiểm tra khả năng thực hiện trong ngày.` }]} />
   else if (path === '/chinh-sach-doi-tra') page = <InfoPage eyebrow="Chăm sóc sau mua" title="Chính sách đổi trả" intro="Ely Fruit ưu tiên trải nghiệm minh bạch và hỗ trợ nhanh khi sản phẩm có vấn đề." sections={[{ heading: 'Kiểm tra khi nhận hàng', text: 'Bạn vui lòng kiểm tra hình thức giỏ quà khi nhận và liên hệ ngay nếu sản phẩm không đúng mẫu đã xác nhận.' }, { heading: 'Trường hợp được hỗ trợ', text: 'Ely Fruit tiếp nhận phản hồi về sản phẩm hư hỏng, thiếu thành phần hoặc sai thông tin đã thống nhất.' }]} />
   else if (path === '/gio-qua-doanh-nghiep') page = <GiftsPage key={path} initialFilter="Quà doanh nghiệp" />
-  else if (path === '/gio-qua-tet') page = <GiftsPage key={path} initialFilter="Tết" />
+  else if (path === '/gio-qua-tet') page = <TetCollection />
   else if (path === '/mam-le-trap-cuoi') page = <GiftsPage key={path} initialFilter="Cưới hỏi" />
   else if (path === '/guide') page = <GuidePage />
   else if (path.startsWith('/guide/')) page = <GuideArticle guide={guides.find(item => item.slug === path.slice('/guide/'.length))!} />
