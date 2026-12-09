@@ -272,37 +272,36 @@ function TetConsult() {
   )
 }
 
+/** Seasonal strip for the home page: one slim banner that points to the full collection. */
 export function TetHome() {
   return (
-    <section className="tet-home">
-      <TetStage home />
-      <WishBand />
-      <div className="container tet-body">
-        <header className="tet-head">
-          <div>
-            <span className="tet-eyebrow"><Mai />Ba dòng quà · Mười thiết kế</span>
-            <h2>
-              Chọn theo <em>cách bạn trao.</em>
-            </h2>
-          </div>
-          <a className="tet-text-link" href="/gio-qua-tet">
-            Xem toàn bộ <span aria-hidden="true">→</span>
+    <section className="tet-home tet-strip" aria-label="Quà Tết Đinh Mùi 2027">
+      <div className="container tet-strip-inner">
+        <div className="tet-strip-copy">
+          <span className="tet-eyebrow">
+            <Mai />
+            Xuân Đinh Mùi · 2027
+          </span>
+          <h2>
+            Quà Tết, <em>gói trọn lời chúc.</em>
+          </h2>
+          <p>Mười thiết kế vali, giỏ và hộp quà, từ {format(Math.min(...tetProducts.map((g) => g.priceValue)))}.</p>
+          <a className="tet-btn tet-btn-gold" href="/gio-qua-tet">
+            Xem bộ sưu tập <span aria-hidden="true">→</span>
           </a>
-        </header>
-        <TetKinds />
-        <header className="tet-head tet-head-spaced">
-          <div>
-            <span className="tet-eyebrow"><Mai />Được chọn nhiều nhất</span>
-            <h2>
-              Quà xuân <em>tuyển chọn.</em>
-            </h2>
-          </div>
-        </header>
-        <div className="tet-grid">
-          {FEATURED.map((slug) => (
-            <GiftCard key={slug} p={findGift(slug)} />
-          ))}
         </div>
+        <ul className="tet-strip-gifts">
+          {SPOTLIGHT.map((slug) => {
+            const g = findGift(slug)
+            return (
+              <li key={slug}>
+                <a href={link(g)} aria-label={`${g.name} ${g.color}`}>
+                  <img src={cutOut(g.image)} alt="" loading="lazy" />
+                </a>
+              </li>
+            )
+          })}
+        </ul>
       </div>
     </section>
   )

@@ -913,3 +913,25 @@
     linear-gradient(180deg, #0f3a26, #0a2a1b);
 }
 .product-image.is-tet > img { padding: 6% 5% 8%; filter: drop-shadow(0 12px 12px #0009); }
+
+/* ===== home: one slim seasonal strip ===== */
+.tet-strip { background: linear-gradient(180deg, #0f3a26, #0a2a1b); color: #fff; }
+.tet-strip-inner { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(20px, 4vw, 56px); align-items: center; padding-block: clamp(28px, 4vw, 48px); }
+.tet-strip .tet-eyebrow { color: var(--tet-gold-soft); }
+.tet-strip h2 { margin: 10px 0 6px; font-family: var(--tet-display); font-weight: 500; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.1; color: #fff; }
+.tet-strip h2 em { color: var(--tet-gold-soft); }
+.tet-strip p { margin: 0 0 18px; color: #dbe9df; font-size: 15px; }
+.tet-strip-gifts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; list-style: none; margin: 0; padding: 0; }
+.tet-strip-gifts a {
+  display: block; aspect-ratio: 1 / 1; padding: 8px; border: 1px solid #e4c88f66;
+  background: radial-gradient(ellipse 70% 55% at 50% 38%, #2f7a50, #0000 72%), #0d3322;
+}
+.tet-strip-gifts img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 8px 8px #0009); transition: transform .4s; }
+.tet-strip-gifts a:hover img { transform: translateY(-4px); }
+@media (max-width: 760px) { .tet-strip-inner { grid-template-columns: 1fr; } }
+.tet-strip .tet-btn { background: var(--tet-gold); border-color: var(--tet-gold); color: #0a2a1b !important; font-weight: 700; padding: 12px 22px; border-radius: 3px; display: inline-flex; gap: 10px; }
+.tet-strip .tet-btn:hover { background: var(--tet-gold-soft); border-color: var(--tet-gold-soft); }
+.tet-strip-inner { box-sizing: border-box; width: min(100%, 1240px); margin-inline: auto; padding-inline: clamp(16px, 4vw, 32px); }
+.tet-strip-inner > * { min-width: 0; }
+.tet-strip h2 { overflow-wrap: anywhere; }
+.tet-strip a.tet-btn { background: var(--tet-gold) !important; background-image: none !important; border: 1px solid var(--tet-gold); }
