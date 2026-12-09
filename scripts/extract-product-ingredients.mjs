@@ -7,7 +7,7 @@ const PRODUCT_CODE_PATTERN = /(?<![A-Z0-9])(ELY\s*\d{1,2}|HQ\s*\d{1,2}|KH\s*\d{1
 const REPLACEMENTS = [
   [/\bdazzel\b/gi, 'Dazzle'],
   [/\bnam phi\b/gi, 'Nam Phi'],
-  [/\bú c\b/gi, 'Úc'],
+  [/(?<!\p{L})ú\s*c(?!\p{L})/giu, 'Úc'],
 ]
 
 function toTitleCase(value) {
@@ -33,8 +33,8 @@ function normalizeIngredient(value) {
 
   if (items.length < 2) return null
 
-  const leadingItems = items.slice(0, -1).map(toTitleCase)
-  const finalItem = toTitleCase(items[items.length - 1])
+  const leadingItems = items.slice(0, -1).map((item, index) => index === 0 ? toTitleCase(item) : item)
+  const finalItem = items[items.length - 1]
   const joined = leadingItems.length === 1
     ? `${leadingItems[0]} và ${finalItem}`
     : `${leadingItems.join(', ')} và ${finalItem}`
