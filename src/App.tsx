@@ -4,6 +4,7 @@ import { PageHero } from './components/PageHero'
 import { fruitProducts, products, sortProductsByPrice, type FruitProduct, type Product } from './data/catalog'
 import { ADDRESS, EMAIL, FACEBOOK_URL, MAP_URL, OPENING_HOURS, PHONE, PHONE_LINK, PRICE_RANGE, SITE_URL, SOCIAL_IMAGE_PATH, TIKTOK_URL, TRUST_METRICS, ZALO_URL } from './data/site'
 import { getPageTitle, getRoute } from './app/routing'
+import { faqs, getPageSchema } from './app/structured-data'
 import { guides, guideSources, type Guide, type GuideImage } from './data/guides'
 import {
   ArrowRight,
@@ -75,16 +76,7 @@ const catalogues = [
 
 const MOBILE_ADDRESS = '22 Đ. 30/04, Thủ Dầu Một, Hồ Chí Minh'
 
-const faqs = [
-  ['Ely Fruit có giao giỏ quà tận nơi không?', 'Có. Ely Fruit hỗ trợ giao hàng tại Thủ Dầu Một và các khu vực lân cận. Thời gian, phí giao hàng sẽ được tư vấn theo địa chỉ nhận.'],
-  ['Đặt giỏ quà nhanh cần gửi thông tin gì?', 'Bạn có thể gọi trực tiếp để chốt nhanh, hoặc nhắn Zalo kèm ảnh mẫu, ngân sách, địa chỉ giao và thời gian mong muốn để Ely Fruit tư vấn.'],
-  ['Có thể đặt giỏ quà theo ngân sách không?', 'Hoàn toàn có thể. Bạn chỉ cần cho biết ngân sách, đối tượng và dịp tặng, đội ngũ sẽ đề xuất mẫu phù hợp nhất.'],
-  ['Giỏ quà có thể thay đổi loại trái cây không?', 'Có. Thành phần có thể điều chỉnh theo sở thích, tình trạng trái cây theo mùa và mức ngân sách của bạn.'],
-  ['Ely Fruit có nhận làm quà doanh nghiệp số lượng lớn không?', 'Có. Chúng tôi nhận đơn số lượng lớn, hỗ trợ thiết kế theo nhận diện và giao đến nhiều địa chỉ.'],
-  ['Có thể thêm thiệp hoặc logo doanh nghiệp không?', 'Có. Ely Fruit hỗ trợ thiệp chúc mừng, tag tên và logo doanh nghiệp tùy theo số lượng đặt.'],
-  ['Ely Fruit có làm mâm lễ và tráp cưới hỏi không?', 'Có. Chúng tôi tư vấn mâm lễ, tráp cưới hỏi theo yêu cầu, phong cách và thời gian tổ chức.'],
-  ['Có thể xem sản phẩm trực tiếp tại cửa hàng không?', `Có. Mời bạn ghé cửa hàng tại ${ADDRESS}, mở cửa từ 07:30–21:00 mỗi ngày.`],
-]
+
 
 function getProductGuide(product: Product): typeof guides[number] {
   const fallbackGuide = guides[1]!
@@ -879,7 +871,7 @@ export default function App({ initialPath }: AppProps) {
     }
     meta.content = route?.description ?? 'Trang bạn tìm không tồn tại tại Ely Fruit.'
     const guide = path.startsWith('/guide/') ? guides.find(item => `/guide/${item.slug}` === path) : undefined
-    const routeImage = route?.image ? new URL(route.image, SITE_URL).href : `${SITE_URL}${SOCIAL_IMAGE_PATH}`
+    const routeImage = new URL(route?.product?.image ?? guide?.heroImage?.hero ?? guide?.image ?? SOCIAL_IMAGE_PATH, SITE_URL).href
     const routeImageAlt = route?.product?.name ?? guide?.heroImage?.alt ?? guide?.title ?? 'Hộp quà trái cây cao cấp Ely Fruit tại Thủ Dầu Một, Hồ Chí Minh'
     const metadata = [
       ['meta[property="og:title"]', 'property', 'og:title', route?.title ?? getPageTitle(path)],
@@ -902,92 +894,7 @@ export default function App({ initialPath }: AppProps) {
     const schema = document.createElement('script')
     schema.type = 'application/ld+json'
     schema.id = 'ely-fruit-local-business'
-    const graph: Record<string, unknown>[] = [{
-      '@type': 'LocalBusiness',
-      '@id': `${SITE_URL}/#business`,
-      name: 'Ely Fruit',
-      url: SITE_URL,
-      telephone: '+84981370970',
-      email: EMAIL,
-      priceRange: PRICE_RANGE,
-      image: `${SITE_URL}${SOCIAL_IMAGE_PATH}`,
-      logo: `${SITE_URL}/ely-fruit-logo.png`,
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: ADDRESS,
-        addressLocality: 'Thủ Dầu Một',
-        addressRegion: 'Hồ Chí Minh',
-        addressCountry: 'VN',
-      },
-      openingHoursSpecification: [{
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-        opens: OPENING_HOURS.opens,
-        closes: OPENING_HOURS.closes,
-      }],
-      sameAs: [FACEBOOK_URL, TIKTOK_URL, MAP_URL],
-    }, {
-      '@type': 'WebSite',
-      '@id': `${SITE_URL}/#website`,
-      url: SITE_URL,
-      name: 'Ely Fruit',
-      inLanguage: 'vi-VN',
-      publisher: { '@id': `${SITE_URL}/#business` },
-    }]
-    if (path === '/') {
-      graph.push({
-        '@type': 'FAQPage',
-        '@id': `${SITE_URL}/#faq`,
-        mainEntity: faqs.map(([name, text]) => ({
-          '@type': 'Question',
-          name,
-          acceptedAnswer: { '@type': 'Answer', text },
-        })),
-      })
-    }
-    const product = route?.product
-    if (product) {
-      graph.push({
-        '@type': 'Product',
-        '@id': `${canonical}#product`,
-        name: product.name,
-        image: [new URL(product.image, SITE_URL).href, new URL(product.imageBack, SITE_URL).href],
-        description: product.ingredients,
-        sku: product.code,
-        brand: { '@type': 'Brand', name: 'Ely Fruit' },
-        ...(product.priceValue > 0 ? { offers: {
-          '@type': 'Offer',
-          url: canonical,
-          priceCurrency: 'VND',
-          price: product.priceValue,
-          availability: 'https://schema.org/InStock',
-        } } : {}),
-      })
-    }
-    if (guide) {
-      graph.push({
-        '@type': 'Article',
-        '@id': `${canonical}#article`,
-        headline: guide.title,
-        description: guide.intro,
-        image: routeImage,
-        dateModified: guide.updatedAt,
-        datePublished: guide.updatedAt,
-        inLanguage: 'vi-VN',
-        mainEntityOfPage: canonical,
-        author: { '@id': `${SITE_URL}/#business` },
-        publisher: { '@id': `${SITE_URL}/#business` },
-        ...(guide.source ? { citation: guide.source.url } : {}),
-      }, {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: `${SITE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: 'Cẩm nang', item: `${SITE_URL}/guide` },
-          { '@type': 'ListItem', position: 3, name: guide.title, item: canonical },
-        ],
-      })
-    }
-    schema.text = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })
+    schema.text = getPageSchema(path)
     document.getElementById(schema.id)?.remove()
     document.head.appendChild(schema)
     return () => schema.remove()
