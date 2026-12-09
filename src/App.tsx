@@ -3,7 +3,7 @@ import { tetProducts } from './data/tet'
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ProductCard } from './components/ProductCard'
 import { PageHero } from './components/PageHero'
-import { fruitProducts, products, sortProductsByPrice, type FruitProduct, type Product } from './data/catalog'
+import { fruitProducts, isTetProduct, products, sortProductsByPrice, type FruitProduct, type Product } from './data/catalog'
 import { ADDRESS, EMAIL, FACEBOOK_URL, MAP_URL, OPENING_HOURS, PHONE, PHONE_LINK, PRICE_RANGE, SITE_URL, SOCIAL_IMAGE_PATH, TIKTOK_URL, TRUST_METRICS, ZALO_URL } from './data/site'
 import { getPageTitle, getRoute } from './app/routing'
 import { trackPage, trackEvent } from './app/analytics'
@@ -549,7 +549,7 @@ function GiftsPage({ initialFilter = '' }: { initialFilter?: string }) {
   const [active, setActive] = useState(initialFilter)
   const [sort, setSort] = useState<SortOption>('featured')
   const shown = useMemo(() => {
-    let list = products.filter(p => !tetProducts.some(t => t.slug === p.slug))
+    let list = active === 'Tết' ? products : [...products.filter(p => !isTetProduct(p)), ...products.filter(isTetProduct)]
     if (active.endsWith('đ')) list = list.filter(p => p.price === active)
     else if (['Giỏ trái cây', 'Hộp quà', 'Set quà cao cấp'].includes(active)) list = list.filter(p => p.type === active)
     else if (active) list = list.filter(p => p.occasion === active || p.tag === active)
@@ -662,7 +662,7 @@ function ProductPage({ slug }: { slug: string }) {
           <ul><li><Check /> Hỗ trợ giao tận nơi</li><li><Check /> Xác nhận mẫu trước khi giao</li><li><Check /> Tư vấn khung giờ phù hợp</li><li><Check /> Hỗ trợ thiệp theo yêu cầu</li></ul>
         </aside>
       </section>
-      <section className="related"><SectionHeading eyebrow="Có thể bạn sẽ thích" title="Sản phẩm tương tự" /><div className="product-grid">{products.filter(p => p.slug !== product.slug).slice(0, 4).map(p => <ProductCard key={p.slug} product={p} />)}</div></section>
+      <section className="related"><SectionHeading eyebrow="Có thể bạn sẽ thích" title="Sản phẩm tương tự" /><div className="product-grid">{products.filter(p => p.slug !== product.slug && !isTetProduct(p)).slice(0, 4).map(p => <ProductCard key={p.slug} product={p} />)}</div></section>
     </main>
     <FAQSection />
     {zoom && <div className="lightbox"><button onClick={() => setZoom(false)}><X /></button><img src={gallery[activeImage]} alt={product.name} /></div>}

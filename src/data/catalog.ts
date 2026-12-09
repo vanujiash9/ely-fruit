@@ -67,6 +67,11 @@ const ingredientsByCode: Readonly<Record<string, string>> = {
   Q03: 'Kiwi vàng và táo cherry.',
 }
 
+const tetSlugs = new Set(tetProducts.map(p => p.slug))
+
+/** True for the Xuân 2027 collection (photos are full scenes and must never be cropped). */
+export const isTetProduct = (product: Pick<Product, 'slug'>) => tetSlugs.has(product.slug)
+
 export const products: Product[] = [
   ...tetProducts.map(p => ({ slug: p.slug, name: `${p.name} – ${p.color}`, code: p.code, price: `${p.priceValue.toLocaleString('vi-VN')}đ`, priceValue: p.priceValue, ingredients: p.ingredients.join('; '), image: p.image, imageBack: p.image, occasion: 'Tết', type: p.kind })),
   { slug: 'ely-06', name: 'Giỏ Trái Cây Ely 06', code: 'ELY06', price: '800.000đ', priceValue: 800000, ingredients: 'Hoa tươi, cam Nam Phi, lê nâu, táo xanh, táo Dazzle, táo Envy, quýt Úc và táo Nam Phi.', tag: 'Bán chạy', image: '/products/ely06-front.png', imageBack: '/products/ely06-back.png', occasion: 'Sinh nhật', type: 'Giỏ trái cây' },
