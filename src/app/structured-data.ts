@@ -93,6 +93,18 @@ export function getPageSchema(path: string): string {
         } } : {}),
       })
     }
+    if (route && !guide && canonicalPath !== '/') {
+      const crumbs = [{ name: 'Trang chủ', item: `${SITE_URL}/` }]
+      if (route.product || canonicalPath.startsWith('/gio-trai-cay/')) {
+        crumbs.push({ name: 'Giỏ trái cây', item: `${SITE_URL}/gio-trai-cay` })
+      }
+      crumbs.push({ name: route.product?.name ?? route.title.split(' | ')[0]!, item: canonical })
+      graph.push({
+        '@type': 'BreadcrumbList',
+        '@id': `${canonical}#breadcrumb`,
+        itemListElement: crumbs.map((crumb, index) => ({ '@type': 'ListItem', position: index + 1, ...crumb })),
+      })
+    }
     if (guide) {
       graph.push({
         '@type': 'Article',
