@@ -146,6 +146,8 @@ function Header({ currentPath }: { currentPath: string }) {
     ['Trái cây bán lẻ', '/trai-cay'],
     ['Giỏ quà trái cây', '/gio-trai-cay'],
     ['Quà sinh nhật', '/gio-trai-cay/sinh-nhat'],
+    ['Giỏ trái cây khai trương', '/gio-trai-cay/khai-truong'],
+    ['Giỏ trái cây thăm bệnh', '/gio-trai-cay/tham-hoi'],
     ['Mâm lễ & Tráp cưới', '/catalogue'],
     ['Giỏ quà Tết', '/gio-qua-tet'],
     ['Theo giá 399.000đ', '/gio-trai-cay/399k'],
@@ -340,7 +342,7 @@ function Hero({ onVisibilityChange }: HeroProps) {
           <span className="eyebrow hero-reveal hero-reveal-eyebrow">Trao tặng điều tươi lành</span>
           <h1><span className="hero-reveal hero-reveal-title">Giỏ quà cao cấp</span><em className="hero-reveal hero-reveal-brand">Ely Fruit</em></h1>
           <p className="hero-reveal hero-reveal-copy">Trái cây nhập khẩu, giỏ quà, mâm lễ và tráp cưới hỏi tại Thủ Dầu Một.</p>
-          <div className="hero-buttons hero-reveal hero-reveal-actions"><Button onClick={() => routeTo('/gio-trai-cay')}>Xem giỏ quà <ArrowRight size={18} /></Button><Button href={ZALO_URL} variant="cream" className="mobile-zalo-pulse">Nhắn Zalo tư vấn</Button></div>
+          <div className="hero-buttons hero-reveal hero-reveal-actions"><Button href="/gio-trai-cay">Xem giỏ trái cây <ArrowRight size={18} /></Button><Button href={ZALO_URL} variant="cream" className="mobile-zalo-pulse">Nhắn Zalo tư vấn</Button></div>
           <div className="hero-meta hero-reveal hero-reveal-meta"><a href={PHONE_LINK}><Phone size={17} />{PHONE}</a><span><Clock3 size={17} />07:30–21:00</span><span><MapPin size={17} />Thủ Dầu Một</span></div>
         </div>
       </div>
@@ -507,7 +509,31 @@ function Breadcrumb({ items }: { items: string[] }) {
 
 type SortOption = 'featured' | 'newest' | 'price-ascending' | 'price-descending'
 
-const PRICE_LISTING_HEROES: Record<string, { title: string; text: string }> = {
+const GIFT_LISTING_HEROES: Record<string, { title: string; text: string }> = {
+  'Sinh nhật': {
+    title: 'Giỏ trái cây sinh nhật tại Thủ Dầu Một',
+    text: 'Chọn giỏ trái cây theo sở thích, ngân sách và lời chúc sinh nhật. Xem thành phần từng mẫu, gửi yêu cầu thiệp và địa chỉ giao để Ely Fruit xác nhận.',
+  },
+  'Khai trương': {
+    title: 'Giỏ trái cây khai trương tại Thủ Dầu Một',
+    text: 'Tư vấn giỏ trái cây chúc mừng khai trương theo ngân sách, phong cách và thời điểm trao quà. Liên hệ để xác nhận mẫu và lời chúc.',
+  },
+  'Thăm bệnh': {
+    title: 'Giỏ trái cây thăm bệnh, thăm hỏi',
+    text: 'Chọn giỏ trái cây tại Thủ Dầu Một theo sở thích và nhu cầu ăn uống của người nhận. Xem thành phần, ngân sách và liên hệ để điều chỉnh mẫu.',
+  },
+  'Quà doanh nghiệp': {
+    title: 'Giỏ quà trái cây doanh nghiệp',
+    text: 'Tư vấn mẫu quà doanh nghiệp theo ngân sách, số lượng, thiệp và địa chỉ nhận. Ely Fruit xác nhận yêu cầu trước khi chuẩn bị.',
+  },
+  'Tết': {
+    title: 'Giỏ quà trái cây Tết',
+    text: 'Chọn giỏ quà Tết cho gia đình và đối tác theo ngân sách. Liên hệ để xác nhận trái cây theo mùa và thời gian giao.',
+  },
+  'Cưới hỏi': {
+    title: 'Mâm lễ và tráp cưới hỏi',
+    text: 'Liên hệ Ely Fruit để tư vấn mẫu mâm lễ và tráp cưới theo phong cách, ngân sách và thời gian tổ chức.',
+  },
   '399.000đ': {
     title: 'Giỏ trái cây 399K',
     text: 'Các mẫu giỏ trái cây 399.000đ tại Ely Fruit, phù hợp tặng sinh nhật, thăm hỏi, cảm ơn và người thân.',
@@ -534,9 +560,9 @@ function GiftsPage({ initialFilter = '' }: { initialFilter?: string }) {
     if (sort === 'price-descending') return sortProductsByPrice(list, 'descending')
     return list
   }, [active, sort])
-  const hero = PRICE_LISTING_HEROES[initialFilter] ?? {
-    title: 'Giỏ Quà Cao Cấp',
-    text: 'Các mẫu giỏ quà tại Thủ Dầu Một có giá, mã hàng và thành phần rõ ràng. Lọc nhanh theo ngân sách, dịp tặng hoặc loại sản phẩm.',
+  const hero = GIFT_LISTING_HEROES[initialFilter] ?? {
+    title: 'Giỏ trái cây cao cấp tại Thủ Dầu Một',
+    text: 'Chọn giỏ quà trái cây tại Thủ Dầu Một (khu vực Bình Dương cũ) theo giá, thành phần và dịp tặng. Liên hệ Ely Fruit để xác nhận mẫu, phí và thời gian giao tận nơi.',
   }
   return <>
     <PageHero onHome={() => routeTo('/')} eyebrow="Giỏ quà Ely Fruit" title={hero.title} text={hero.text} image={images.basket} />
@@ -568,7 +594,7 @@ function FruitPage() {
   const shown = activeCategory === 'Tất cả' ? fruitProducts : fruitProducts.filter(fruit => fruit.category === activeCategory)
 
   return <>
-    <PageHero onHome={() => routeTo('/')} eyebrow="Trái cây mỗi ngày" title="Trái cây tươi, tuyển chọn kỹ" text="Những loại trái cây nhập khẩu được Ely Fruit chọn theo mùa, tư vấn theo nhu cầu và cập nhật giá thực tế mỗi ngày." image={fruitProducts[5]!.image} />
+    <PageHero onHome={() => routeTo('/')} eyebrow="Trái cây mỗi ngày" title="Trái cây nhập khẩu tại Thủ Dầu Một" text="Những loại trái cây nhập khẩu được Ely Fruit chọn theo mùa, tư vấn theo nhu cầu và cập nhật giá thực tế mỗi ngày." image={fruitProducts[5]!.image} />
     <main className="fruit-page">
       <section className="fruit-assurance"><div className="container fruit-assurance-grid"><div><span>01</span><p><strong>Nguồn gốc rõ ràng</strong>Chọn lọc theo từng lô hàng.</p></div><div><span>02</span><p><strong>Cập nhật mỗi ngày</strong>Giá và độ tươi theo mùa thực tế.</p></div><div><span>03</span><p><strong>Chọn đúng nhu cầu</strong>Tư vấn dùng tại nhà hoặc biếu tặng.</p></div></div></section>
       <section className="section fruit-selection"><div className="container"><SectionHeading eyebrow="Chọn theo sở thích" title="Tươi ngon cho từng ngày" text="Một tuyển chọn gọn gàng để bạn dễ chọn loại trái cây mình yêu thích." /><div className="fruit-category-rail" role="tablist" aria-label="Nhóm trái cây">{categories.map(category => <button className={activeCategory === category ? 'is-active' : ''} key={category} onClick={() => setActiveCategory(category)} role="tab" aria-selected={activeCategory === category}>{category}</button>)}</div><div className="fruit-grid">{shown.map(fruit => <FruitCard key={fruit.slug} fruit={fruit} />)}</div></div></section>
@@ -968,13 +994,13 @@ export default function App({ initialPath }: AppProps) {
   }, [path])
   let page: React.ReactNode
   if (!getRoute(path)) page = <main className="section container"><h1>404 — Không tìm thấy trang</h1><p>Trang bạn tìm không tồn tại hoặc đã được chuyển đi.</p><a className="btn btn-primary" href="/">Về trang chủ</a></main>
-  else if (path === '/gifts' || path === '/gio-trai-cay') page = <GiftsPage />
-  else if (path === '/gio-trai-cay/sinh-nhat') page = <GiftsPage initialFilter="Sinh nhật" />
-  else if (path === '/gio-trai-cay/khai-truong') page = <GiftsPage initialFilter="Khai trương" />
-  else if (path === '/gio-trai-cay/tham-hoi') page = <GiftsPage initialFilter="Thăm bệnh" />
-  else if (path === '/gio-trai-cay/399k') page = <GiftsPage initialFilter="399.000đ" />
-  else if (path === '/gio-trai-cay/499k') page = <GiftsPage initialFilter="499.000đ" />
-  else if (path === '/gio-trai-cay/599k') page = <GiftsPage initialFilter="599.000đ" />
+  else if (path === '/gifts' || path === '/gio-trai-cay') page = <GiftsPage key={path} />
+  else if (path === '/gio-trai-cay/sinh-nhat') page = <GiftsPage key={path} initialFilter="Sinh nhật" />
+  else if (path === '/gio-trai-cay/khai-truong') page = <GiftsPage key={path} initialFilter="Khai trương" />
+  else if (path === '/gio-trai-cay/tham-hoi') page = <GiftsPage key={path} initialFilter="Thăm bệnh" />
+  else if (path === '/gio-trai-cay/399k') page = <GiftsPage key={path} initialFilter="399.000đ" />
+  else if (path === '/gio-trai-cay/499k') page = <GiftsPage key={path} initialFilter="499.000đ" />
+  else if (path === '/gio-trai-cay/599k') page = <GiftsPage key={path} initialFilter="599.000đ" />
   else if (path === '/trai-cay' || path === '/trai-cay-nhap-khau') page = <FruitPage />
   else if (path.startsWith('/product/') || path.startsWith('/san-pham/')) page = <ProductPage slug={path.split('/').pop() || ''} />
   else if (path === '/catalogue') page = <CataloguePage />
@@ -983,9 +1009,9 @@ export default function App({ initialPath }: AppProps) {
   else if (path === '/faq') page = <InfoPage eyebrow="Giải đáp nhanh" title="Câu hỏi thường gặp" intro="Những thông tin khách hàng thường quan tâm trước khi đặt giỏ quà tại Ely Fruit." sections={faqs.map(([heading, text]) => ({ heading, text }))} />
   else if (path === '/chinh-sach-giao-hang') page = <InfoPage eyebrow="Giao nhận" title="Chính sách giao hàng" intro="Ely Fruit hỗ trợ giao giỏ quà tận nơi tại Thủ Dầu Một và khu vực lân cận." sections={[{ heading: 'Khu vực giao hàng', text: 'Chúng tôi tư vấn phí và thời gian giao theo địa chỉ, khung giờ mong muốn và kích thước món quà.' }, { heading: 'Xác nhận trước khi giao', text: 'Mẫu quà, thiệp và thời gian giao được xác nhận trước khi hoàn thiện để bạn yên tâm gửi tặng.' }, { heading: 'Đặt hàng gấp', text: `Vui lòng gọi ${PHONE} để kiểm tra khả năng thực hiện trong ngày.` }]} />
   else if (path === '/chinh-sach-doi-tra') page = <InfoPage eyebrow="Chăm sóc sau mua" title="Chính sách đổi trả" intro="Ely Fruit ưu tiên trải nghiệm minh bạch và hỗ trợ nhanh khi sản phẩm có vấn đề." sections={[{ heading: 'Kiểm tra khi nhận hàng', text: 'Bạn vui lòng kiểm tra hình thức giỏ quà khi nhận và liên hệ ngay nếu sản phẩm không đúng mẫu đã xác nhận.' }, { heading: 'Trường hợp được hỗ trợ', text: 'Ely Fruit tiếp nhận phản hồi về sản phẩm hư hỏng, thiếu thành phần hoặc sai thông tin đã thống nhất.' }]} />
-  else if (path === '/gio-qua-doanh-nghiep') page = <GiftsPage initialFilter="Quà doanh nghiệp" />
-  else if (path === '/gio-qua-tet') page = <GiftsPage initialFilter="Tết" />
-  else if (path === '/mam-le-trap-cuoi') page = <GiftsPage initialFilter="Cưới hỏi" />
+  else if (path === '/gio-qua-doanh-nghiep') page = <GiftsPage key={path} initialFilter="Quà doanh nghiệp" />
+  else if (path === '/gio-qua-tet') page = <GiftsPage key={path} initialFilter="Tết" />
+  else if (path === '/mam-le-trap-cuoi') page = <GiftsPage key={path} initialFilter="Cưới hỏi" />
   else if (path === '/guide') page = <GuidePage />
   else if (path.startsWith('/guide/')) page = <GuideArticle guide={guides.find(item => item.slug === path.slice('/guide/'.length))!} />
   else page = <HomePage onHeroVisibilityChange={handleHeroVisibilityChange} />
