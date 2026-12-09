@@ -1,3 +1,4 @@
+import { tetProducts } from './tet.ts'
 export type Product = {
   slug: string
   name: string
@@ -67,6 +68,7 @@ const ingredientsByCode: Readonly<Record<string, string>> = {
 }
 
 export const products: Product[] = [
+  ...tetProducts.map(p => ({ slug: p.slug, name: `${p.name} – ${p.color}`, code: p.code, price: `${p.priceValue.toLocaleString('vi-VN')}đ`, priceValue: p.priceValue, ingredients: p.ingredients.join('; '), image: p.image, imageBack: p.image, occasion: 'Tết', type: p.kind })),
   { slug: 'ely-06', name: 'Giỏ Trái Cây Ely 06', code: 'ELY06', price: '800.000đ', priceValue: 800000, ingredients: 'Hoa tươi, cam Nam Phi, lê nâu, táo xanh, táo Dazzle, táo Envy, quýt Úc và táo Nam Phi.', tag: 'Bán chạy', image: '/products/ely06-front.png', imageBack: '/products/ely06-back.png', occasion: 'Sinh nhật', type: 'Giỏ trái cây' },
   { slug: 'ely-07', name: 'Giỏ Trái Cây Ely 07', code: 'ELY07', price: '800.000đ', priceValue: 800000, ingredients: 'Hoa tươi, cam Nam Phi, lê nâu, táo xanh, táo Dazzle, kiwi vàng, quýt Úc và táo Nam Phi.', tag: 'Mẫu mới', image: '/products/ely07-front.png', imageBack: '/products/ely07-back.png', occasion: 'Cảm ơn', type: 'Giỏ trái cây' },
   { slug: 'ely-10', name: 'Giỏ Trái Cây Ely 10', code: 'ELY10', price: '1.000.000đ', priceValue: 1000000, ingredients: 'Hoa tươi, cam Nam Phi, lê sữa, táo xanh, táo Dazzle, quýt Úc, kiwi vàng, nho mẫu đơn, lê Hà Giang và táo Nam Phi.', tag: 'Cao cấp', image: '/products/ely10-front.png', imageBack: '/products/ely10-back.png', occasion: 'Biếu đối tác', type: 'Giỏ trái cây' },
