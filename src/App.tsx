@@ -467,6 +467,50 @@ function ContactSection() {
 function DailyFruitCarousel() {
   const railRef = useRef<HTMLDivElement>(null)
 
+  useEffect(() => {
+    const rail = railRef.current
+    if (!rail) return
+    let startX = 0
+    let startLeft = 0
+    let dragging = false
+    let moved = false
+    const onWheel = (e: WheelEvent) => {
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY
+      const atStart = rail.scrollLeft <= 0 && delta < 0
+      const atEnd = rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 1 && delta > 0
+      if (!delta || atStart || atEnd) return
+      e.preventDefault()
+      rail.scrollLeft += delta
+    }
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return
+      dragging = true
+      moved = false
+      startX = e.clientX
+      startLeft = rail.scrollLeft
+    }
+    const onMove = (e: PointerEvent) => {
+      if (!dragging) return
+      const dx = e.clientX - startX
+      if (Math.abs(dx) > 4) { moved = true; rail.classList.add('is-dragging') }
+      rail.scrollLeft = startLeft - dx
+    }
+    const onUp = () => { dragging = false; rail.classList.remove('is-dragging') }
+    const onClick = (e: MouseEvent) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false } }
+    rail.addEventListener('wheel', onWheel, { passive: false })
+    rail.addEventListener('pointerdown', onDown)
+    window.addEventListener('pointermove', onMove)
+    window.addEventListener('pointerup', onUp)
+    rail.addEventListener('click', onClick, true)
+    return () => {
+      rail.removeEventListener('wheel', onWheel)
+      rail.removeEventListener('pointerdown', onDown)
+      window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerup', onUp)
+      rail.removeEventListener('click', onClick, true)
+    }
+  }, [])
+
   function scrollRail(direction: -1 | 1): void {
     railRef.current?.scrollBy({ left: direction * 320, behavior: getScrollBehavior() })
   }
@@ -490,7 +534,7 @@ function HomePage({ onHeroVisibilityChange }: HomePageProps) {
     <main>
       <section className="section categories-section"><div className="container"><div className="category-heading"><SectionHeading eyebrow="Danh mục" title="Chọn quà theo nhu cầu" text="Tìm nhanh giỏ quà, trái cây, mâm lễ và quà doanh nghiệp phù hợp." action={<Button href="/catalogue" variant="ghost">Xem catalogue <ArrowRight size={17} /></Button>} /></div><CategoryGrid /></div></section>
       <DailyFruitCarousel />
-      <section id="products" className="section products-section landing-anchor"><div className="container"><SectionHeading eyebrow="Sản phẩm" title="Giỏ quà Ely Fruit" text="Giá, mã sản phẩm và thành phần được hiển thị rõ ràng để bạn dễ lựa chọn." action={<Button href="/gio-trai-cay" variant="secondary">Xem tất cả giỏ quà</Button>} /><div className="product-grid mobile-snap-rail">{featuredProducts.map(product => <ProductCard key={product.slug} product={product} />)}</div></div></section>
+      <section id="products" className="section products-section landing-anchor"><div className="container"><div className="showcase-head"><span className="eyebrow">Bộ sưu tập</span><h2>Những giỏ quà được chọn nhiều nhất</h2><a className="showcase-all" href="/gio-trai-cay">Xem tất cả {products.length} mẫu <ArrowRight size={16} /></a></div><div className="showcase-grid">{featuredProducts.slice(0, 4).map((product, i) => <a key={product.slug} className={'showcase-tile' + (i === 0 ? ' is-lead' : '')} href={`/san-pham/${product.slug}`}><img src={product.image} alt={product.name} loading="lazy" />{product.tag && <span className="showcase-tag">{product.tag}</span>}<span className="showcase-cap"><small>{product.code}</small><strong>{product.name}</strong><em>{product.price}</em></span></a>)}</div></div></section>
       <section id="guides" className="section guide-preview landing-anchor"><div className="container"><SectionHeading eyebrow="Cẩm nang" title="Gợi ý chọn quà từ Ely Fruit" text="Một vài hướng dẫn thực tế để chọn giỏ quà đúng dịp và đúng ngân sách." action={<Button href="/guide" variant="ghost">Xem tất cả cẩm nang <ArrowRight size={17} /></Button>} /><div className="guide-grid">{guides.slice(0, 4).map(guide => <article key={guide.slug}><a className="guide-card-image" href={`/guide/${guide.slug}`}><img src={getGuideCardImage(guide)} alt={guide.title} loading="lazy" /></a><div className="guide-card-content"><span className="guide-number">{guide.category}</span><h2><a href={`/guide/${guide.slug}`}>{guide.title}</a></h2><a className="guide-read-link" href={`/guide/${guide.slug}`}>Đọc gợi ý <ArrowRight size={16} /></a></div></article>)}</div></div></section>
       <div id="about" className="landing-anchor"><LocalSection /></div>
       <FAQSection />
