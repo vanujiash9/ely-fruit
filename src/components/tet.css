@@ -730,7 +730,7 @@
   .tet-kind-arrow { display: none; }
   .tet-kind-thumb { height: 60px; }
   .tet-kind-head { grid-template-columns: auto 1fr; }
-  .tet-kind-head .tet-count { display: none; }
+  .tet-kind-head .tet-count { grid-column: 2; justify-self: start; margin-top: -6px; font-size: 14px; white-space: nowrap; }
   .tet-kind-stamp { display: none; }
   .tet-rest { grid-template-columns: 1fr 1fr; gap: 28px 14px; }
   .tet-rest .tet-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
@@ -739,7 +739,7 @@
   .tet-card-link { display: none; }
   .tet-card-lead .tet-card-link { display: inline; }
   .tet-toolbar { gap: 12px; }
-  .tet-toolbar-row { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 2px; scrollbar-width: none; }
+  .tet-toolbar-row { flex-wrap: wrap; width: 100%; gap: 7px; }
   .tet-chip { flex: none; }
   .tet-head { align-items: flex-start; flex-direction: column; gap: 14px; }
 }
@@ -935,3 +935,23 @@
 .tet-strip-inner > * { min-width: 0; }
 .tet-strip h2 { overflow-wrap: anywhere; }
 .tet-strip a.tet-btn { background: var(--tet-gold) !important; background-image: none !important; border: 1px solid var(--tet-gold); }
+
+/* total product count */
+.tet-total { margin: 22px 0 0; padding: 12px 0; border-top: 1px solid var(--tet-line); font: 500 14px var(--tet-text); color: var(--tet-ink-soft); letter-spacing: .02em; }
+.tet-total strong { color: var(--tet-lacquer); font: 600 26px var(--tet-display); margin-right: 2px; }
+.tet-chip-n { font-style: normal; font-size: 11px; opacity: .65; padding: 1px 7px; border-radius: 999px; background: #0000000d; }
+.tet-chip[aria-pressed="true"] .tet-chip-n { background: #ffffff30; opacity: 1; }
+
+@media (max-width: 960px) and (min-width: 601px) { .tet-rest { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+
+.tet-card-more { align-self: flex-start; margin: 2px 0 6px; padding: 0 0 2px; border: 0; border-bottom: 1px solid var(--tet-gold-deep); background: none; color: var(--tet-lacquer); font: 600 12.5px var(--tet-text); letter-spacing: .03em; cursor: pointer; }
+.tet-card-more:hover { color: var(--tet-gold-deep); }
+.tet-card-ingredients-open { grid-template-columns: 1fr; margin: 6px 0 4px; font-size: 13px; }
+.tet-card-ingredients-open li { padding: 4px 0; }
+
+/* mobile: lead card stacks (photo on top, details below) at full width */
+@media (max-width: 860px) {
+  .tet-kind-section .tet-card-lead { grid-template-columns: minmax(0, 1fr); }
+  .tet-kind-section .tet-card-lead .tet-card-plate { width: 100%; }
+}

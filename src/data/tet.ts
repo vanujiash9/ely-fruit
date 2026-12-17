@@ -200,5 +200,70 @@ export const tetProducts = [
       "Hộp thiết kế + phụ kiện Tết"
     ],
     "image": "/products/tet/hop-khai-xuan-xanh.webp"
+  },
+  {
+    "slug": "gio-qua-an-nhien-do",
+    "name": "Giỏ quà An Nhiên",
+    "code": "AN đỏ",
+    "priceValue": 700000,
+    "kind": "Giỏ quà",
+    "color": "Đỏ",
+    "ingredients": [
+      "Bánh LU (hộp thiếc)",
+      "Kẹo cà phê Fin Da",
+      "Rượu vang nho Bravery",
+      "Túi kẹo thần tài",
+      "Nho mỹ đen Raisins",
+      "Bánh quy bơ Butter Cookies",
+      "Bánh quy bơ Butter Cookies (280g)",
+      "Bánh ChocoPie",
+      "Bánh cá Marine",
+      "Bánh khoai tây Yegam",
+      "Đế thuyền + phụ kiện Tết"
+    ],
+    "image": "/products/tet/gio-qua-an-nhien-do.webp"
+  },
+  {
+    "slug": "gio-qua-an-nhien-xanh",
+    "name": "Giỏ quà An Nhiên",
+    "code": "AN xanh",
+    "priceValue": 700000,
+    "kind": "Giỏ quà",
+    "color": "Xanh",
+    "ingredients": [
+      "Bánh quy bơ Butter Cookies (hộp thiếc)",
+      "Bánh Oreo (hộp thiếc)",
+      "Bánh quy bơ Butter Cookies (280g)",
+      "Bánh quy bơ Butter Cookies (100g)",
+      "Nho mỹ đen Raisins",
+      "Cà phê muối Zelda",
+      "Túi kẹo thần tài",
+      "Kẹo nơ",
+      "Rượu vang nho Bravery",
+      "Bánh cá Marine",
+      "Đế thuyền + phụ kiện Tết"
+    ],
+    "image": "/products/tet/gio-qua-an-nhien-xanh.webp"
+  },
+  {
+    "slug": "gio-qua-nhu-y-vang",
+    "name": "Giỏ quà Như Ý",
+    "code": "NY vàng",
+    "priceValue": 600000,
+    "kind": "Giỏ quà",
+    "color": "Vàng",
+    "ingredients": [
+      "Bánh quy Cosy (hộp thiếc)",
+      "Bánh Custas kem trứng (141g)",
+      "Kẹo họng An",
+      "Cà phê muối Zelda",
+      "Nho khô Raisins",
+      "Bánh quy bơ Butter Cookies",
+      "Bánh lúa mì AFC",
+      "Bánh cá Marine",
+      "Kẹo nơ",
+      "Đế thuyền + phụ kiện Tết"
+    ],
+    "image": "/products/tet/gio-qua-nhu-y-vang.webp"
   }
 ]

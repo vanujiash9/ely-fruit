@@ -778,3 +778,11 @@ blockquote { font-family: 'Playfair Display', serif; font-size: 20px; line-heigh
   .mobile-sticky svg { display: none; }
   .contact-map-card, .contact-info-grid { gap: 14px; }
 }
+
+/* contact rail: keep it clear of hero prices on mid-size screens */
+@media (max-width: 1180px) {
+  .contact-rail { top: auto; bottom: 18px; right: 8px; transform: none; box-shadow: 0 8px 22px #0a2a1b33; }
+  .contact-rail > span { display: none; }
+  .contact-rail a { width: 36px; height: 36px; }
+  .contact-rail img { width: 16px; height: 16px; }
+}

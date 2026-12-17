@@ -102,6 +102,7 @@ function Swatch({ color }: { color: string }) {
 }
 
 function GiftCard({ p, ratio, variant = 'card' }: { p: Gift; ratio?: string; variant?: 'card' | 'lead' }) {
+  const [open, setOpen] = useState(false)
   return (
     <article className={'tet-card' + (variant === 'lead' ? ' tet-card-lead' : '')}>
       <a href={link(p)} className="tet-card-plate" aria-label={`Xem ${p.name} ${p.color}`}>
@@ -124,10 +125,25 @@ function GiftCard({ p, ratio, variant = 'card' }: { p: Gift; ratio?: string; var
             ))}
           </ul>
         ) : (
-          <p className="tet-card-note">
-            {p.ingredients.slice(0, 3).join(' · ')}
-            {p.ingredients.length > 3 && <em> · +{p.ingredients.length - 3} món</em>}
-          </p>
+          <>
+            {open ? (
+              <ul className="tet-card-ingredients tet-card-ingredients-open" aria-label="Bên trong">
+                {p.ingredients.map((v, i) => (
+                  <li key={i}>{v}</li>
+                ))}
+              </ul>
+            ) : (
+              <p className="tet-card-note">
+                {p.ingredients.slice(0, 3).join(' · ')}
+                {p.ingredients.length > 3 && <em> · +{p.ingredients.length - 3} món</em>}
+              </p>
+            )}
+            {p.ingredients.length > 3 && (
+              <button type="button" className="tet-card-more" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+                {open ? 'Thu gọn' : `Xem đủ ${p.ingredients.length} món`}
+              </button>
+            )}
+          </>
         )}
         <div className="tet-card-foot">
           <strong>{format(p.priceValue)}</strong>
@@ -154,7 +170,7 @@ function TetStage({ home = false }: { home?: boolean }) {
             <em>gói trọn lời chúc.</em>
           </Heading>
           <p>
-            Mười thiết kế vali, giỏ và hộp quà được Ely Fruit chọn lựa từng món — để món quà đầu năm của bạn đến
+            {tetProducts.length} thiết kế vali, giỏ và hộp quà được Ely Fruit chọn lựa từng món — để món quà đầu năm của bạn đến
             tay người nhận thật đủ đầy.
           </p>
           <div className="tet-stage-actions">
@@ -285,7 +301,7 @@ export function TetHome() {
           <h2>
             Quà Tết, <em>gói trọn lời chúc.</em>
           </h2>
-          <p>Mười thiết kế vali, giỏ và hộp quà, từ {format(Math.min(...tetProducts.map((g) => g.priceValue)))}.</p>
+          <p>{tetProducts.length} thiết kế vali, giỏ và hộp quà, từ {format(Math.min(...tetProducts.map((g) => g.priceValue)))}.</p>
           <a className="tet-btn tet-btn-gold" href="/gio-qua-tet">
             Xem bộ sưu tập <span aria-hidden="true">→</span>
           </a>
@@ -335,7 +351,7 @@ function KindSection({ index, kind, items }: { index: number; kind: (typeof KIND
       </header>
       <GiftCard p={lead} variant="lead" ratio={wide ? '5 / 4' : '1 / 1'} />
       {rest.length > 0 && (
-        <div className="tet-rest" style={{ '--cols': rest.length } as CSSProperties}>
+        <div className="tet-rest" style={{ '--cols': Math.min(rest.length, 3) } as CSSProperties}>
           {rest.map((p) => (
             <GiftCard key={p.slug} p={p} ratio={wide ? '5 / 4' : '1 / 1'} />
           ))}
@@ -393,11 +409,10 @@ export function TetCollection() {
           <div>
             <span className="tet-eyebrow"><Mai />Bộ sưu tập Xuân 2027</span>
             <h2>
-              Mười món quà, <em>mười lời chúc.</em>
+              {tetProducts.length} món quà, <em>{tetProducts.length} lời chúc.</em>
             </h2>
           </div>
           <div className="tet-head-tools" role="group" aria-label="Sắp xếp">
-            <span className="tet-count">{shown.length} mẫu</span>
             {SORTS.map((s) => (
               <Chip key={s.value} active={sort === s.value} onClick={() => setSort(s.value)}>
                 {s.label}
@@ -406,12 +421,17 @@ export function TetCollection() {
           </div>
         </header>
 
+        <p className="tet-total" role="status" aria-live="polite">
+          Đang xem <strong>{shown.length}</strong> / {tetProducts.length} mẫu
+          {isFiltered && shown.length !== tetProducts.length ? ' theo bộ lọc' : ' trong bộ sưu tập'}
+        </p>
+
         <div className="tet-toolbar" role="region" aria-label="Bộ lọc quà Tết">
           <div className="tet-toolbar-row" role="group" aria-label="Loại quà">
-            <Chip active={!kind} onClick={() => setKind('')}>Tất cả</Chip>
+            <Chip active={!kind} onClick={() => setKind('')}>Tất cả <em className="tet-chip-n">{tetProducts.length}</em></Chip>
             {KINDS.map((k) => (
               <Chip key={k.kind} active={kind === k.kind} onClick={() => setKind(k.kind)}>
-                {k.title}
+                {k.title} <em className="tet-chip-n">{tetProducts.filter((p) => p.kind === k.kind).length}</em>
               </Chip>
             ))}
           </div>

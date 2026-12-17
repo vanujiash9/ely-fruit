@@ -147,3 +147,4 @@
 
 # Tet cut-outs are stored as plain blobs like the rest of public/products (Vercel does not fetch LFS)
 public/products/tet-cut/*.webp -filter -diff -merge
+public/products/tet/*.webp -filter -diff -merge
